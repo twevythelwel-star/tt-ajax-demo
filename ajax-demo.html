@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Added lang="en" for better accessibility and SEO standards -->
+<html lang="en">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Simple AJAX Example</title>
+    
+    <!-- Import jQuery from CDN. jQuery, event handling, and AJAX. -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+     
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center; 
+            margin-top: 50px; 
+        }
+        
+        #result {
+            margin-top: 20px; 
+            border: 1px solid black; 
+            padding: 15px; 
+            width: 300px; 
+            margin-left: auto; 
+            margin-right: auto; 
+        }
+    </style>
+</head>
+<body>
+
+
+<h1>AJAX Data Fetcher</h1>
+<p>Click the button & see what happens! You'll pull a random user profile without reloading the page.</p>
+
+<!-- Trigger Button: The ID 'loadUser' is used by jQuery -->
+<button id="loadUser">
+    Load User
+</button>
+
+<!-- Container to display -->
+<div id="result">
+    User information will appear here.
+</div>
+
+<script>
+
+    $(document).ready(function(){
+        
+        $("#loadUser").click(function(){
+ 
+            $("#result").html("<em>Loading user data...</em>");
+
+            // Initiate an asynchronous HTTP (AJAX) request using jQuery
+            $.ajax({
+                // The  URL data is being pulled from (Random User Generator API)
+                url: "https://randomuser.me/api/",
+                
+                // 'GET' is used for retrieving data.
+                type: "GET",
+                
+              
+                // Telling jQuery to expect JSON
+                dataType: "json", 
+                
+                success: function(data) {
+                    // The API returns a JSON object containing a 'results' array. 
+        
+                    let user = data.results[0];
+
+                    // Construct an HTML string using the fetched user's first name, last name, and email.
+                    // Adding each #result while replacing the previous content.
+                    $("#result").html(
+                        "<h3>" + user.name.first + " " + user.name.last + "</h3>" +
+                        "<p>Email: " + user.email + "</p>"
+                    );
+                },
+                
+                // ERROR handling
+                error: function(xhr, status, error) {
+
+                    $("#result").html(
+                        "<p style='color: red;'>Unable to retrieve user. Please try again later.</p>"
+                    );
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
